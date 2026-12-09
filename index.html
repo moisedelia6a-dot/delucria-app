@@ -101,6 +101,48 @@ function checkMessage() {
   details.textContent = "No common warning patterns were detected. This does not mean the message is safe.";
  }
 }
+// NOVA - detectarea automată a limbii
+const novaLanguage = (
+  navigator.languages?.[0] ||
+  navigator.language ||
+  "en"
+).split("-")[0];
+
+const novaTranslations = {
+  ro: {
+    title: "Siguranță digitală",
+    subtitle: "Gândește înainte să ai încredere.",
+    placeholder: "Lipește mesajul pe care vrei să îl verifici...",
+    button: "Analizează mesajul"
+  },
+  en: {
+    title: "Digital Safety",
+    subtitle: "Think before you trust.",
+    placeholder: "Paste the message you want to check...",
+    button: "Analyze message"
+  },
+  fr: {
+    title: "Sécurité numérique",
+    subtitle: "Réfléchissez avant de faire confiance.",
+    placeholder: "Collez le message à vérifier...",
+    button: "Analyser le message"
+  },
+  es: {
+    title: "Seguridad digital",
+    subtitle: "Piensa antes de confiar.",
+    placeholder: "Pega el mensaje que quieres comprobar...",
+    button: "Analizar mensaje"
+  },
+  de: {
+    title: "Digitale Sicherheit",
+    subtitle: "Denke nach, bevor du vertraust.",
+    placeholder: "Füge die Nachricht hier ein...",
+    button: "Nachricht analysieren"
+  }
+};
+
+const novaText =
+  novaTranslations[novaLanguage] || novaTranslations.en;
 </script>
 </body>
 </html>
