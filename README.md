@@ -1,0 +1,2 @@
+# Nova-app
+NOVA-YourDigitalSafetyCompanion
