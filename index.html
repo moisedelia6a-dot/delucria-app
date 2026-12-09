@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOVA - Digital Safety</title>
+<style>
+body {
+  margin: 0;
+  padding: 25px;
+  background: #080d19;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+header {
+  font-size: 28px;
+  font-weight: bold;
+  letter-spacing: 5px;
+  color: #58aaff;
+}
+main {
+  max-width: 550px;
+  margin: 60px auto;
+}
+h1 {font-size: 38px;}
+h1 span {color: #58aaff;}
+p {color: #aab8cc;line-height: 1.6;}
+textarea {
+  width: 100%;
+  height: 150px;
+  padding: 12px;
+  box-sizing: border-box;
+  background: #111b2c;
+  color: white;
+  border: 1px solid #344963;
+  border-radius: 12px;
+  font-size: 16px;
+}
+button {
+  width: 100%;
+  padding: 16px;
+  margin-top: 15px;
+  background: #287ce5;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: bold;
+}
+#result {
+  display: none;
+  background: #111b2c;
+  padding: 18px;
+  margin-top: 20px;
+  border-radius: 12px;
+}
+</style>
+</head>
+<body>
+<header>NOVA</header>
+<main>
+<h1>Think before you <span>trust.</span></h1>
+<p>Your digital safety companion. Check suspicious messages before you trust them.</p>
+<textarea id="message" placeholder="Paste a suspicious message here..."></textarea>
+<button onclick="checkMessage()">Analyze message →</button>
+<div id="result">
+<h2 id="verdict"></h2>
+<p id="details"></p>
+</div>
+</main>
+<script>
+function checkMessage() {
+ const text = document.getElementById("message").value.trim();
+ const result = document.getElementById("result");
+ const verdict = document.getElementById("verdict");
+ const details = document.getElementById("details");
+ if (!text) {
+   alert("Please enter a message first.");
+   return;
+ }
+ const patterns = [
+  /urgent|immediately|act now/i,
+  /password|verification code|OTP/i,
+  /send money|bank account|credit card/i,
+  /prize|winner|you have won/i,
+  /click here|verify your account/i
+ ];
+ let score = patterns.filter(p => p.test(text)).length;
+ result.style.display = "block";
+ if (score >= 2) {
+  verdict.textContent = "⚠ HIGH RISK";
+  verdict.style.color = "#ff6475";
+  details.textContent = "Several suspicious patterns were detected. Do not click links or send money before independently verifying the sender.";
+ } else if (score === 1) {
+  verdict.textContent = "⚠ BE CAREFUL";
+  verdict.style.color = "#ffbf55";
+  details.textContent = "A suspicious pattern was detected. Verify the sender through an official channel.";
+ } else {
+  verdict.textContent = "✓ NO OBVIOUS WARNING SIGNS";
+  verdict.style.color = "#55c990";
+  details.textContent = "No common warning patterns were detected. This does not mean the message is safe.";
+ }
+}
+</script>
+</body>
+</html>
